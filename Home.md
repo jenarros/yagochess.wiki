@@ -1,31 +1,27 @@
-## Interesting implementation areas
+## Code quality
+* https://codebeat.co/projects/github-com-jenarros-yagochess-main
 
-### UI
+## UI
+### Java Swing
+* Use worker threads to avoid locking the UI.
 
-#### Java Swing
-
-### Board
-
+## Board
 Balancing readability and performance Use immutable structures as much as possible but avoid making unnecessary copies
 of objects. Wrap positions into Square objects for readability Keep positions in array for performance
 
-Optimised for accessing the current value of a square means using a stateful board. If we used a board backed by "
-moves" (event sourced), it would be too slow to access the current position of a square.
+Optimised for accessing the current value of a square means using a stateful board. If we used a board backed by "moves" (event sourced), it would be too slow to access the current state of a square.
 
-### Moves
-
-#### Validation
-
-If user moves, is that move correct?
-
-#### Generation
-
+## Gameplay
+### Generation
 Given a particular board, what are the possible moves?
 
-#### Undo
-
+### Undo
 Stateful vs stateless considerations, it seems that if the board is immutable, the game becomes much slower.
 
-### Artificial Intelligence
+Could using an immutable board and multithreading algorithms significantly change how many moves can be processed?
 
-#### alpha-beta algorithm
+## Artificial Intelligence
+Given a particular board and the possible moves, which move should be selected?
+
+### alpha-beta algorithm
+* https://en.wikipedia.org/wiki/Alpha%E2%80%93beta_pruning
