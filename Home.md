@@ -6,10 +6,10 @@
 * Use worker threads to avoid locking the UI.
 
 ## Board
-Balancing readability and performance Use immutable structures as much as possible but avoid making unnecessary copies
-of objects. Wrap positions into Square objects for readability Keep positions in array for performance
+### Balancing readability and performance 
+Use immutable structures as much as possible but avoid making unnecessary copies of objects.
 
-Optimised for accessing the current value of a square means using a stateful board. If we used a board backed by "moves" (event sourced), it would be too slow to access the current state of a square.
+Optimised for accessing the current value of a square means using a stateful board backed by an array. If we use a board backed by "moves" (event sourced), it would be too slow to access the current state of a square.
 
 ## Gameplay
 ### Generation
